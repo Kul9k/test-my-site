@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+
+    <!-- Hero секция -->
+    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl text-white p-8 shadow-lg">
+        <h1 class="text-4xl font-bold mb-4">
+            Добро пожаловать в {{ app_name }}
+        </h1>
+        <p class="text-xl opacity-90">
+            Современный сайт на FastAPI + HTMX
+        </p>
+        <div class="mt-6">
+            <button
+                hx-get="/api/hello"
+                hx-target="#api-response"
+                hx-swap="innerHTML"
+                class="bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-blue-50 transition">
+                Проверить API
+            </button>
+        </div>
+        <div id="api-response" class="mt-4 text-sm bg-white/20 rounded-lg p-3 hidden">
+        </div>
+    </div>
+
+    <!-- Карточки -->
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
+            <div class="text-3xl mb-3"></div>
+            <h3 class="text-xl font-semibold mb-2">FastAPI</h3>
+            <p class="text-gray-600">Современный и быстрый веб-фреймворк для Python</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
+            <div class="text-3xl mb-3"></div>
+            <h3 class="text-xl font-semibold mb-2">TailwindCSS</h3>
+            <p class="text-gray-600">Утилитарный CSS фреймворк для быстрого дизайна</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
+            <div class="text-3xl mb-3"></div>
+            <h3 class="text-xl font-semibold mb-2">HTMX</h3>
+            <p class="text-gray-600">Динамический контент без написания JavaScript</p>
+        </div>
+    </div>
+
+    <!-- Интерактивный компонент -->
+    <div class="bg-white rounded-xl shadow-md p-6">
+        <h2 class="text-2xl font-bold mb-4">Интерактивный пример</h2>
+        <p class="text-gray-600 mb-4">
+            Нажми на кнопку — контент загрузится без перезагрузки страницы!
+        </p>
+
+        <button
+            hx-get="/api/hello"
+            hx-target="#demo-content"
+            hx-swap="innerHTML"
+            class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+            Загрузить данные
+        </button>
+
+        <div id="demo-content" class="mt-4 p-4 bg-gray-50 rounded-lg text-gray-600">
+            Нажми на кнопку выше
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.body.addEventListener('htmx:afterRequest', function(evt) {
+        if (evt.detail.target.id === 'api-response') {
+            evt.detail.target.classList.remove('hidden');
+        }
+    });
+</script>
+{% endblock %}

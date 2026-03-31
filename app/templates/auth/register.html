@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация - {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-white rounded-xl shadow-md p-8">
+        <h1 class="text-2xl font-bold text-center mb-6">Регистрация</h1>
+
+        <form method="post" action="/auth/register">
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="username">
+                    Имя пользователя
+                </label>
+                <input type="text"
+                       name="username"
+                       id="username"
+                       required
+                       value="{{ form_data.username if form_data else '' }}"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500
+                              {% if errors and errors.username %}border-red-500{% endif %}">
+                {% if errors and errors.username %}
+                <p class="text-red-500 text-xs mt-1">{{ errors.username }}</p>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="email">
+                    Email
+                </label>
+                <input type="email"
+                       name="email"
+                       id="email"
+                       required
+                       value="{{ form_data.email if form_data else '' }}"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500
+                              {% if errors and errors.email %}border-red-500{% endif %}">
+                {% if errors and errors.email %}
+                <p class="text-red-500 text-xs mt-1">{{ errors.email }}</p>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="password">
+                    Пароль
+                </label>
+                <input type="password"
+                       name="password"
+                       id="password"
+                       required
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500
+                              {% if errors and errors.password %}border-red-500{% endif %}">
+                {% if errors and errors.password %}
+                <p class="text-red-500 text-xs mt-1">{{ errors.password }}</p>
+                {% endif %}
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 text-sm font-bold mb-2" for="confirm_password">
+                    Подтвердите пароль
+                </label>
+                <input type="password"
+                       name="confirm_password"
+                       id="confirm_password"
+                       required
+                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-green-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-600 transition">
+                Зарегистрироваться
+            </button>
+        </form>
+
+        <p class="text-center text-gray-600 text-sm mt-4">
+            Уже есть аккаунт?
+            <a href="/auth/login" class="text-blue-500 hover:text-blue-600">Войдите</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
